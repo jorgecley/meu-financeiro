@@ -109,16 +109,20 @@ input,select{width:100%;padding:12px;font-size:16px;border:1px solid #ccc;border
 </section>
 
 <section id="categorias" class="tela">
-<div class="filtro"><button class="sel">Total</button><button>Fixas</button><button>Variáveis</button></div>
-<div class="card">
-<div class="linha"><span>Empréstimos</span><b>R$ 8.732,40</b></div>
-<div class="linha"><span>Casa</span><b>R$ 6.246,25</b></div>
-<div class="linha"><span>Terceiros e Outros</span><b>R$ 3.623,35</b></div>
-<div class="linha"><span>Alimentação</span><b>R$ 1.571,72</b></div>
-<div class="linha"><span>Veículo</span><b>R$ 890,00</b></div>
-<div class="linha"><span>Manutenção Casa</span><b>R$ 650,00</b></div>
-<div class="linha"><span>Mercado</span><b>R$ 520,00</b></div>
-<div class="linha"><span>Saúde</span><b>R$ 480,00</b></div>
+<div class="filtro">
+<button class="sel" onclick="filtrar('total',this)">Total</button>
+<button onclick="filtrar('fixa',this)">Fixas</button>
+<button onclick="filtrar('variavel',this)">Variáveis</button>
+</div>
+<div class="card" id="listaCat">
+<div class="linha" data-fixa="8732.40" data-variavel="0"><span>Empréstimos</span><b></b></div>
+<div class="linha" data-fixa="5200.00" data-variavel="1046.25"><span>Casa</span><b></b></div>
+<div class="linha" data-fixa="0" data-variavel="3623.35"><span>Terceiros e Outros</span><b></b></div>
+<div class="linha" data-fixa="0" data-variavel="1571.72"><span>Alimentação</span><b></b></div>
+<div class="linha" data-fixa="300.00" data-variavel="590.00"><span>Veículo</span><b></b></div>
+<div class="linha" data-fixa="0" data-variavel="650.00"><span>Manutenção Casa</span><b></b></div>
+<div class="linha" data-fixa="0" data-variavel="520.00"><span>Mercado</span><b></b></div>
+<div class="linha" data-fixa="480.00" data-variavel="0"><span>Saúde</span><b></b></div>
 </div>
 </section>
 
@@ -155,6 +159,17 @@ document.getElementById('saidas').textContent='R$ '+saidas.toLocaleString('pt-BR
 alert('Lançamento salvo no protótipo!');
 ir('painel','Painel',document.querySelector('nav button'));
 }
+function filtrar(tipo,btn){
+document.querySelectorAll('.filtro button').forEach(b=>b.classList.remove('sel'));
+btn.classList.add('sel');
+document.querySelectorAll('#listaCat .linha').forEach(l=>{
+let f=parseFloat(l.dataset.fixa), v=parseFloat(l.dataset.variavel);
+let valor = tipo=='fixa' ? f : tipo=='variavel' ? v : f+v;
+l.style.display = valor>0 ? 'flex' : 'none';
+l.querySelector('b').textContent='R$ '+valor.toLocaleString('pt-BR',{minimumFractionDigits:2});
+});
+}
+filtrar('total',document.querySelector('.filtro button'));
 </script>
 </body>
 </html>
