@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Meu Financeiro</title>
+<style>
+*{box-sizing:border-box;font-family:-apple-system,sans-serif}
+body{margin:0;background:#f2f5f2;color:#1c2b1c;padding-bottom:90px}
+header{padding:20px 16px 8px;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:20px;margin:0}
+.tela{display:none;padding:0 16px}
+.tela.ativa{display:block}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.saldo{background:#1e7d32;color:#fff}
+.saldo .valor{font-size:32px;font-weight:700}
+.linha{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee}
+.linha:last-child{border:none}
+.tres{display:flex;gap:10px}
+.tres .card{flex:1;text-align:center;padding:12px 4px}
+.verde{color:#1e7d32}.vermelho{color:#c62828}
+.barra{height:10px;background:#e0e0e0;border-radius:5px;overflow:hidden;margin:8px 0}
+.barra div{height:100%}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;align-items:center;padding:10px 0 24px;border-top:1px solid #ddd}
+nav button{background:none;border:none;font-size:12px;color:#666}
+nav button.sel{color:#1e7d32;font-weight:700}
+.mais{background:#1e7d32;color:#fff!important;width:52px;height:52px;border-radius:50%;font-size:28px!important;margin-top:-28px}
+label{font-size:13px;color:#666;display:block;margin-top:14px}
+input,select{width:100%;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:10px;margin-top:4px}
+.salvar{width:100%;background:#1e7d32;color:#fff;border:none;padding:16px;font-size:17px;border-radius:12px;margin-top:22px}
+.filtro{display:flex;gap:8px;margin:12px 0}
+.filtro button{flex:1;padding:10px;border-radius:20px;border:1px solid #1e7d32;background:#fff;color:#1e7d32}
+.filtro button.sel{background:#1e7d32;color:#fff}
+</style>
+</head>
+<body>
+<header><h1 id="titulo">Painel</h1><span>Dezembro 2026</span></header>
+
+<section id="painel" class="tela ativa">
+<div class="card saldo"><div>Saldo Total 👁</div><div class="valor">R$ 15.730,00</div><div>em 2 contas</div></div>
+<div class="tres">
+<div class="card">CEF<br><b>R$ 12.450,00</b></div>
+<div class="card">BB<br><b>R$ 3.280,00</b></div>
+</div>
+<div class="tres">
+<div class="card">Entradas<br><b class="verde">R$ 45.314,41</b></div>
+<div class="card">Saídas<br><b class="vermelho" id="saidas">R$ 33.962,31</b></div>
+<div class="card">Resultado<br><b>R$ 11.352,10</b></div>
+</div>
+<div class="card"><b>Orçamento R$ 21.000,00</b>
+<div class="barra"><div style="width:100%;background:#c62828"></div></div>
+<span class="vermelho">Comprometimento 162%</span></div>
+<div class="card"><b>Despesas do mês</b>
+<div class="linha"><span>Fixas</span><b>R$ 22.480,00 · 66%</b></div>
+<div class="barra"><div style="width:66%;background:#1e7d32"></div></div>
+<div class="linha"><span>Variáveis</span><b>R$ 11.482,31 · 34%</b></div>
+<div class="barra"><div style="width:34%;background:#81c784"></div></div></div>
+<div class="card"><b>Maiores categorias</b>
+<div class="linha"><span>Empréstimos</span><b>R$ 8.732,40</b></div>
+<div class="linha"><span>Casa</span><b>R$ 6.246,25</b></div>
+<div class="linha"><span>Terceiros e Outros</span><b>R$ 3.623,35</b></div>
+<div class="linha"><span>Alimentação</span><b>R$ 1.571,72</b></div>
+<div class="linha"><span>Veículo</span><b>R$ 890,00</b></div>
+<div class="linha"><span class="verde" onclick="ir('categorias','Categorias')">Ver todas as categorias ›</span></div></div>
+</section>
+
+<section id="contas" class="tela">
+<div class="card"><b>CEF Conta Corrente</b><div class="linha"><span>Saldo</span><b>R$ 12.450,00</b></div>
+<button class="salvar" onclick="alert('Ajustar saldo: em breve')">Ajustar saldo</button></div>
+<div class="card"><b>BB Conta Corrente</b><div class="linha"><span>Saldo</span><b>R$ 3.280,00</b></div>
+<button class="salvar" onclick="alert('Ajustar saldo: em breve')">Ajustar saldo</button></div>
+</section>
+
+<section id="lancar" class="tela">
+<div class="card">
+<label>Valor (R$)</label><input id="valor" type="number" inputmode="decimal" placeholder="450,00">
+<label>Especificação</label><input id="esp" placeholder="Oficina troca de óleo">
+<label>Classificação</label>
+<select id="classif" onchange="categoria()">
+<option data-cat="Veículo · Variável">Oficina</option>
+<option data-cat="Veículo · Variável">Combustível</option>
+<option data-cat="Casa · Fixa">Condomínio</option>
+<option data-cat="Mercado · Variável">Supermercado</option>
+<option data-cat="Alimentação · Variável">Restaurante</option>
+<option data-cat="Manutenção Casa · Variável">Encanador</option>
+</select>
+<label>Categoria</label><input id="cat" readonly value="Veículo · Variável">
+<label>Forma</label>
+<select id="forma" onchange="formaMudou()">
+<option>Cartão</option><option>Pix</option><option>Débito</option><option>Dinheiro</option>
+</select>
+<div id="campoCartao"><label>Cartão</label>
+<select><option>CEF VISA CLEY 6342</option><option>CEF VISA LUIZA 5274</option><option>CEF VISA THIAGO 1053</option></select>
+<label>Parcelas</label><select><option>1x</option><option>2x</option><option>3x</option><option>6x</option><option>10x</option><option>12x</option></select></div>
+<div id="campoConta" style="display:none"><label>Conta</label>
+<select><option>CEF Conta Corrente</option><option>BB Conta Corrente</option></select></div>
+<button class="salvar" onclick="salvar()">Salvar</button>
+</div>
+</section>
+
+<section id="cartoes" class="tela">
+<div class="card"><b>Faturas · Janeiro 2027</b>
+<div class="linha"><span>CEF VISA CLEY 6342<br><small>vence 08/01</small></span><b>R$ 3.286,13</b></div>
+<div class="linha"><span>CEF VISA LUIZA 5274</span><b>R$ 560,49</b></div>
+<div class="linha"><span>CEF VISA THIAGO 1053</span><b>R$ 615,74</b></div>
+<div class="linha"><span><b>Total</b></span><b>R$ 4.462,36</b></div>
+<button class="salvar" onclick="alert('Pagar fatura: em breve')">Pagar fatura</button></div>
+</section>
+
+<section id="categorias" class="tela">
+<div class="filtro"><button class="sel">Total</button><button>Fixas</button><button>Variáveis</button></div>
+<div class="card">
+<div class="linha"><span>Empréstimos</span><b>R$ 8.732,40</b></div>
+<div class="linha"><span>Casa</span><b>R$ 6.246,25</b></div>
+<div class="linha"><span>Terceiros e Outros</span><b>R$ 3.623,35</b></div>
+<div class="linha"><span>Alimentação</span><b>R$ 1.571,72</b></div>
+<div class="linha"><span>Veículo</span><b>R$ 890,00</b></div>
+<div class="linha"><span>Manutenção Casa</span><b>R$ 650,00</b></div>
+<div class="linha"><span>Mercado</span><b>R$ 520,00</b></div>
+<div class="linha"><span>Saúde</span><b>R$ 480,00</b></div>
+</div>
+</section>
+
+<nav>
+<button class="sel" onclick="ir('painel','Painel',this)">Painel</button>
+<button onclick="ir('contas','Contas',this)">Contas</button>
+<button class="mais" onclick="ir('lancar','Lançar',this)">+</button>
+<button onclick="ir('cartoes','Cartões',this)">Cartões</button>
+<button onclick="ir('categorias','Categorias',this)">Mais</button>
+</nav>
+
+<script>
+let saidas=33962.31;
+function ir(id,titulo,btn){
+document.querySelectorAll('.tela').forEach(t=>t.classList.remove('ativa'));
+document.getElementById(id).classList.add('ativa');
+document.getElementById('titulo').textContent=titulo;
+if(btn){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
+window.scrollTo(0,0);
+}
+function categoria(){
+let s=document.getElementById('classif');
+document.getElementById('cat').value=s.options[s.selectedIndex].dataset.cat;
+}
+function formaMudou(){
+let f=document.getElementById('forma').value;
+document.getElementById('campoCartao').style.display=f=='Cartão'?'block':'none';
+document.getElementById('campoConta').style.display=(f=='Pix'||f=='Débito')?'block':'none';
+}
+function salvar(){
+let v=parseFloat(document.getElementById('valor').value.replace(',','.'))||0;
+saidas+=v;
+document.getElementById('saidas').textContent='R$ '+saidas.toLocaleString('pt-BR',{minimumFractionDigits:2});
+alert('Lançamento salvo no protótipo!');
+ir('painel','Painel',document.querySelector('nav button'));
+}
+</script>
+</body>
+</html>
